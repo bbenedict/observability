@@ -73,6 +73,15 @@ username: admin
 password: admin
 ```
 
+### Collector Metrics Settings
+
+The collector config (`otel-collector/config.yaml`) has two settings the [observability-hooks](https://github.com/bbenedict/observability-hooks) scripts depend on:
+
+- **`deltatocumulative` processor:** each hook runs as a short-lived process and sends its metrics as deltas. This processor keeps the running total for each series, so Prometheus sees a counter that adds up instead of one that resets on every run.
+- **90-day staleness (`max_stale` and `metric_expiration`, both `2160h`):** some series update rarely (a manual rating, a governance finding in one area). The defaults drop a series after 5 minutes without updates, which would lose its running total.
+
+The running totals live in the collector's memory, so restarting the collector starts each series over. Prometheus treats that as a counter reset, which `increase()` and `rate()` handle.
+
 ### Persistent Data
 
 Prometheus, Tempo, and Grafana store their data in Docker named volumes:
