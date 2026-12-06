@@ -10,6 +10,8 @@ The project runs entirely in Docker and provides:
 - **Tempo** — stores and queries traces
 - **Grafana** — visualizes metrics and traces
 
+This project is licensed under the MIT License with the Commons Clause v1.0. You are free to use, modify, and share this software, subject to restrictions on commercial resale and monetization as defined in the LICENSE file.
+
 ## Prerequisite
 
 The only prerequisite is **Docker** with Docker Compose support.
